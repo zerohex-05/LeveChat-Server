@@ -3,5 +3,12 @@
 version = 4
 
 [[package]]
-name = "levechat-server"
+name = "levechat-cli"
+version = "0.1.0"
+dependencies = [
+ "levechat-core",
+]
+
+[[package]]
+name = "levechat-core"
 version = "0.1.0"
