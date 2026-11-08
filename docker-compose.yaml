@@ -1,0 +1,15 @@
+services:
+  database:
+    image: postgres:latest
+    container_name: lc-db
+    hostname: db
+    environment:
+      - "POSTGRES_DB=levechat"
+      - "POSTGRES_USER=levechat"
+      - "POSTGRES_PASSWORD=levechat-dev"
+
+  adminer:
+    image: adminer:latest
+    container_name: lc-adm
+    ports:
+      - "3080:8080"
