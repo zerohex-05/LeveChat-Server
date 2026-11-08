@@ -8,6 +8,9 @@
 > [!TIP]
 > LeveChat is Licensed with the [AGPL-3.0 license](./LICENSE). **LeveChat Team** promises this software will forever remain Free and Open-Source.
 
+> [!NOTE]
+> If you want to follow the progress on LeveChat, you can go to our [Kanban Board](https://task.zerohex.org/levechat/server) where you can see our roadmap
+
 **LeveChat** is a _Free and Open-Source (FOSS)_ Instant Messaging platform that anyone can easily setup within minutes. LeveChat is designed to be _Fast, Secure, and Easy to Maintain_. LeveChat implements Decentralized Messaging for you to text others on different servers.
 
 In the end, if you want an IM server that _just works_, is secure, fast, and lightweight - this might be a solid option for you.
