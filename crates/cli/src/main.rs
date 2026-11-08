@@ -1,16 +1,22 @@
+// Modules
+use levechat_server::Server;
+
 // Libraries
 use clap::{ArgAction, Parser, Subcommand};
 use log::{debug, error, info};
-
-use crate::Commands::Accounts;
+use tokio;
 
 // Enums
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Manages user accounts
     Accounts {
         #[arg(short = 'n', long = "name", required = true)]
         name: String,
     },
+
+    /// Starts the webserver
+    Serve,
 }
 
 // Structures
@@ -23,32 +29,26 @@ pub struct Args {
     #[arg(short = 'c', long = "config", default_value_t = "data/config.toml".to_string())]
     config: String,
 
-    /// Starts server
-    #[arg(short = 'd', long = "daemon", action = ArgAction::SetTrue)]
-    daemon: bool,
-
     // Sub commands
     #[command(subcommand)]
     command: Commands,
 }
 
 // Entry Point
-fn main() {
+#[tokio::main]
+async fn main() {
     // Init Backends
     env_logger::init();
     let args = Args::parse();
 
-    // Running as Daemon?
-    if args.daemon {
-        // Starting server
-        info!("Starting server");
-        return;
-    }
-
     // CLI Actions
     match args.command {
-        Accounts { name } => {
+        Commands::Accounts { name } => {
             debug!("Hello, {}!", name);
+        }
+        Commands::Serve => {
+            let server = Server::new();
+            server.serve().await;
         }
     }
 }
