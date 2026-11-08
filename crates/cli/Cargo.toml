@@ -11,5 +11,5 @@ env_logger.workspace = true
 log.workspace = true
 
 # Levechat
-levechat-core = { path = "../core" }
-levechat-server = { path = "../server" }
+levechat_core = { path = "../core" }
+levechat_server = { path = "../server" }

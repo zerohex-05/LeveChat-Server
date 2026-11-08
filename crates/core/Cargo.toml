@@ -1,5 +1,5 @@
 [package]
-name = "levechat-core"
+name = "levechat_core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
