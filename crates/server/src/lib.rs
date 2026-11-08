@@ -1,7 +1,8 @@
 // Modules
+use levechat_storage::database::Database;
 
 // Libraries
-use log::{info, trace};
+use log::info;
 
 // Structures
 pub struct Server {}
@@ -9,14 +10,15 @@ pub struct Server {}
 // Implementations
 impl Server {
     // Constructor
-    pub fn new() -> Server {
-        info!("Starting webserver http://0.0.0.0:3000");
+    pub async fn new() -> Result<Server, Box<dyn std::error::Error>> {
+        Database::connect().await?;
+        Database::init().await?;
 
-        Server {}
+        Ok(Server {})
     }
 
     // Functions
     pub async fn serve(self) {
-        trace!("Serving webserver");
+        info!("Starting webserver http://0.0.0.0:3000");
     }
 }

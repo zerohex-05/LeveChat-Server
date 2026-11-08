@@ -5,4 +5,5 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-sqlx = "0.9.0"
+log.workspace = true
+sqlx = { version = "0.9.0", features = ["runtime-tokio", "postgres"] }

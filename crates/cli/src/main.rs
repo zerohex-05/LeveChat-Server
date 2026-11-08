@@ -2,8 +2,8 @@
 use levechat_server::Server;
 
 // Libraries
-use clap::{ArgAction, Parser, Subcommand};
-use log::{debug, error, info};
+use clap::{Parser, Subcommand};
+use log::debug;
 use tokio;
 
 // Enums
@@ -36,7 +36,7 @@ pub struct Args {
 
 // Entry Point
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Init Backends
     env_logger::init();
     let args = Args::parse();
@@ -47,8 +47,11 @@ async fn main() {
             debug!("Hello, {}!", name);
         }
         Commands::Serve => {
-            let server = Server::new();
+            let server = Server::new().await?;
             server.serve().await;
         }
     }
+
+    // Success
+    Ok(())
 }

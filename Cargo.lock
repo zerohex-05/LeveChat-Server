@@ -743,7 +743,7 @@ version = "0.1.0"
 name = "levechat-server"
 version = "0.1.0"
 dependencies = [
- "env_logger",
+ "levechat-storage",
  "log",
 ]
 
@@ -751,6 +751,7 @@ dependencies = [
 name = "levechat-storage"
 version = "0.1.0"
 dependencies = [
+ "log",
  "sqlx",
 ]
 
@@ -1156,6 +1157,8 @@ dependencies = [
  "sha2 0.10.9",
  "smallvec",
  "thiserror",
+ "tokio",
+ "tokio-stream",
  "tracing",
  "url",
 ]
@@ -1195,6 +1198,7 @@ dependencies = [
  "sqlx-sqlite",
  "syn 2.0.119",
  "thiserror",
+ "tokio",
  "url",
 ]
 
@@ -1401,6 +1405,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.9",
+]
+
+[[package]]
+name = "tokio-stream"
+version = "0.1.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a3d06f0b082ba57c26b79407372e57cf2a1e28124f78e9479fe80322cf53420b"
+dependencies = [
+ "futures-core",
+ "pin-project-lite",
+ "tokio",
 ]
 
 [[package]]
