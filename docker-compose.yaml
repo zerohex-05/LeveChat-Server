@@ -15,12 +15,12 @@ services:
       - "3080:8080"
 
   # Development Image
-  lc-dev:
-    build:
-      dockerfile: docker/Dockerfile
-      target: dev
-    container_name: lc-app
-    ports:
-      - "3000:3000"
-    volumes:
-      - "./:/src"
+  #lc-dev:
+  #  build:
+  #    dockerfile: docker/Dockerfile
+  #    target: dev
+  #  container_name: lc-app
+  #  ports:
+  #    - "3000:3000"
+  #  volumes:
+  #    - "./:/src"
