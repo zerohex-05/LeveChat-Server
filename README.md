@@ -16,3 +16,8 @@ In the end, if you want an IM server that _just works_, is secure, fast, and lig
 If you're looking around for a self-hosted IM, you've likely noticed the toxic landscape that these servers are surrounded in. Matrix has government abuse ties and feels half-baked, XMPP doesn't support a lot of modern features like OIDC, Zulip is Open-Core, Mattermost is Open-Core, Rocket.Chat is Open-Core - **it all sucks**. Also, **why are they all focused on AI**?
 
 LeveChat is designed to be used by people, to connect with people. This software is designed to be the breath of fresh air the FOSS community needs for IM.
+
+## Requirements
+LeveChat is built to be as minimal as possible in terms of dependencies, but there are _some_ requirements. If you're confused with _setup_ - Please, reference the [docker compose](./docker-compose.yaml) file
+
+**PostgreSQL** - This was chosen over _sqlite_ due to it's fast and concurrent nature. Trust us, you'll thank us for not using _sqlite_ like the Matrix team.
