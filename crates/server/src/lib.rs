@@ -1,5 +1,5 @@
 // Modules
-use levechat_storage::database::Database;
+use levechat_storage;
 
 // Libraries
 use log::info;
@@ -10,9 +10,10 @@ pub struct Server {}
 // Implementations
 impl Server {
     // Constructor
-    pub async fn new() -> Result<Server, Box<dyn std::error::Error>> {
-        Database::connect().await?;
-        Database::init().await?;
+    /// Creates a new server
+    /// * `path` -> The path set by CLI arguments for the config file
+    pub async fn new(path: &str) -> Result<Server, Box<dyn std::error::Error>> {
+        levechat_storage::init(path).await?;
 
         Ok(Server {})
     }

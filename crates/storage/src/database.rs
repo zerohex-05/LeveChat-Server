@@ -1,5 +1,8 @@
+// Modules
+use crate::config;
+
 // Libraries
-use log::{error, info, trace};
+use log::{debug, error, info};
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use std::sync::OnceLock;
 
@@ -16,12 +19,19 @@ impl Database {
     // Constructors
     /// Creates a new Database Connection
     pub async fn connect() -> Result<(), Box<dyn std::error::Error>> {
-        trace!("Connecting to PostgreSQL");
+        debug!("Connecting to PostgreSQL");
 
-        let url = format!(
-            "postgres://{}:{}@{}/{}",
-            "username", "password", "host", "database"
-        );
+        let url = {
+            let conf_ref = config::config_get();
+
+            format!(
+                "postgres://{}:{}@{}/{}",
+                conf_ref.database.username,
+                conf_ref.database.password,
+                conf_ref.database.host,
+                conf_ref.database.name
+            )
+        };
 
         let pool = PgPoolOptions::new()
             .max_connections(5)

@@ -6,5 +6,6 @@ license.workspace = true
 
 [dependencies]
 log.workspace = true
+serde = "1.0.229"
 sqlx = { version = "0.9.0", features = ["runtime-tokio", "postgres"] }
 toml = "1.2.1"

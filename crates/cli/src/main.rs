@@ -47,7 +47,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             debug!("Hello, {}!", name);
         }
         Commands::Serve => {
-            let server = Server::new().await?;
+            let server = Server::new(&args.config).await?;
             server.serve().await;
         }
     }
