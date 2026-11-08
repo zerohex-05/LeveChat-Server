@@ -1,5 +1,6 @@
 // Modules
 use levechat_server::Server;
+use levechat_storage;
 
 // Libraries
 use clap::{Parser, Subcommand};
@@ -8,11 +9,17 @@ use tokio;
 
 // Enums
 #[derive(Subcommand, Debug)]
+enum AccountsCommands {
+    /// Lists all user accounts
+    List,
+}
+
+#[derive(Subcommand, Debug)]
 enum Commands {
     /// Manages user accounts
     Accounts {
-        #[arg(short = 'n', long = "name", required = true)]
-        name: String,
+        #[command(subcommand)]
+        command: AccountsCommands,
     },
 
     /// Starts the webserver
@@ -43,11 +50,24 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // CLI Actions
     match args.command {
-        Commands::Accounts { name } => {
-            debug!("Hello, {}!", name);
-        }
+        Commands::Accounts { command } => match command {
+            AccountsCommands::List => {
+                log::set_max_level(log::LevelFilter::Error);
+                levechat_storage::init(&args.config).await?;
+                // TODO: Get accounts and print
+                println!(" --- Users --- ");
+                for user in levechat_storage::database::Database::get_users().await? {
+                    if user.nickname.is_empty() {
+                        println!("• {}", user.username);
+                    } else {
+                        println!("• {} ({})", user.username, user.nickname);
+                    }
+                }
+            }
+        },
         Commands::Serve => {
-            let server = Server::new(&args.config).await?;
+            levechat_storage::init(&args.config).await?;
+            let server = Server::new().await?;
             server.serve().await;
         }
     }

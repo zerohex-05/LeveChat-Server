@@ -13,3 +13,4 @@ log.workspace = true
 # Levechat
 levechat_core = { path = "../core" }
 levechat_server = { path = "../server" }
+levechat_storage = { path = "../storage" }

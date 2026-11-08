@@ -1,5 +1,6 @@
 // Modules
 use crate::config;
+use levechat_core::user::User;
 
 // Libraries
 use log::{debug, error, info};
@@ -55,14 +56,35 @@ impl Database {
     // Funnctions
     /// Initializes database tables
     pub async fn init() -> Result<(), Box<dyn std::error::Error>> {
-        let db = DATABASE.get().expect("msg");
+        let db = DATABASE.get();
+        if db.is_none() {
+            error!("Database is not set");
+            panic!();
+        }
 
-        sqlx::query(
-            "CREATE TABLE IF NOT EXISTS \"users\" (\"id\" serial NOT NULL, PRIMARY KEY (\"id\"), \"username\" text NOT NULL, \"nickname\" text NULL);",
-        )
-        .execute(&db.pool)
-        .await?;
+        sqlx::query(include_str!("../../../sql/schema.sql"))
+            .execute(&db.unwrap().pool)
+            .await?;
 
         Ok(())
+    }
+
+    /// Retrieves a list of Users
+    pub async fn get_users() -> Result<Vec<User>, Box<dyn std::error::Error>> {
+        let db = DATABASE.get();
+        if db.is_none() {
+            error!("Database is not set");
+            panic!();
+        }
+
+        let rows = sqlx::query("SELECT * FROM \"users\"")
+            .fetch_all(&db.unwrap().pool)
+            .await?;
+        let mut users: Vec<User> = Vec::new();
+        for row in rows {
+            users.push(User::from_row(&row)?);
+        }
+
+        Ok(users)
     }
 }

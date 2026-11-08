@@ -731,6 +731,7 @@ dependencies = [
  "env_logger",
  "levechat_core",
  "levechat_server",
+ "levechat_storage",
  "log",
  "tokio",
 ]
@@ -738,6 +739,9 @@ dependencies = [
 [[package]]
 name = "levechat_core"
 version = "0.1.0"
+dependencies = [
+ "sqlx",
+]
 
 [[package]]
 name = "levechat_server"
@@ -751,6 +755,7 @@ dependencies = [
 name = "levechat_storage"
 version = "0.1.0"
 dependencies = [
+ "levechat_core",
  "log",
  "serde",
  "sqlx",

@@ -11,11 +11,8 @@ pub struct Server {}
 impl Server {
     // Constructor
     /// Creates a new server
-    /// * `path` -> The path set by CLI arguments for the config file
-    pub async fn new(path: &str) -> Result<Server, Box<dyn std::error::Error>> {
-        levechat_storage::init(path).await?;
-
-        Ok(Server {})
+    pub async fn new() -> Result<Server, Box<dyn std::error::Error>> {
+        Ok(Self {})
     }
 
     // Functions
