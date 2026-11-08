@@ -58,7 +58,7 @@ impl Database {
         let db = DATABASE.get().expect("msg");
 
         sqlx::query(
-            "CREATE TABLE IF NOT EXISTS \"users\" (\"id\" integer NOT NULL, \"username\" text NOT NULL);",
+            "CREATE TABLE IF NOT EXISTS \"users\" (\"id\" serial NOT NULL, PRIMARY KEY (\"id\"), \"username\" text NOT NULL, \"nickname\" text NULL);",
         )
         .execute(&db.pool)
         .await?;
