@@ -22,6 +22,7 @@ pkgs.mkShell {
     # C/C++
     clang
     lldb
+    mold
 
     # Containers
     docker-compose
