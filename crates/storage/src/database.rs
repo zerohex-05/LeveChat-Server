@@ -55,6 +55,14 @@ impl Database {
     // Funnctions
     /// Initializes database tables
     pub async fn init() -> Result<(), Box<dyn std::error::Error>> {
+        let db = DATABASE.get().expect("msg");
+
+        sqlx::query(
+            "CREATE TABLE IF NOT EXISTS \"users\" (\"id\" integer NOT NULL, \"username\" text NOT NULL);",
+        )
+        .execute(&db.pool)
+        .await?;
+
         Ok(())
     }
 }
