@@ -2,5 +2,5 @@
 
 // Entry Point
 fn main() {
-    println!("Hello, <--My Project-->!");
+    println!("Hello, LeveChat!");
 }

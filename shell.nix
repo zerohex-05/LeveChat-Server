@@ -41,7 +41,7 @@ pkgs.mkShell {
   shellHook = ''
     export PATH="$HOME/.cargo/bin:$PATH"
 
-    echo "🔧 ===- <--REPLACE ME--> Development Environment -=== 🔧"
+    echo "🔧 ===- LeveChat Server Development Environment -=== 🔧"
     echo " • Clang, Cargo, RustC"
     echo " • LLDB Debugger"
     echo " • Rust LSP"
