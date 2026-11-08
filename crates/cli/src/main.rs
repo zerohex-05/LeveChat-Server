@@ -4,7 +4,6 @@ use levechat_storage;
 
 // Libraries
 use clap::{Parser, Subcommand};
-use log::debug;
 use tokio;
 
 // Enums
@@ -12,6 +11,11 @@ use tokio;
 enum AccountsCommands {
     /// Lists all user accounts
     List,
+    /// Deletes a user with a given username
+    Delete {
+        #[arg(short = 'n', long = "name", required = true)]
+        name: String,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -54,7 +58,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             AccountsCommands::List => {
                 log::set_max_level(log::LevelFilter::Error);
                 levechat_storage::init(&args.config).await?;
-                // TODO: Get accounts and print
                 println!(" --- Users --- ");
                 for user in levechat_storage::database::Database::get_users().await? {
                     if user.nickname.is_empty() {
@@ -63,6 +66,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         println!("• {} ({})", user.username, user.nickname);
                     }
                 }
+            }
+            AccountsCommands::Delete { name } => {
+                log::set_max_level(log::LevelFilter::Error);
+                levechat_storage::init(&args.config).await?;
+                println!("Are you sure you want to delete {}?", name);
+                // TODO: Add prompt to confirm deletion
             }
         },
         Commands::Serve => {
