@@ -87,17 +87,17 @@ impl Database {
 
         Ok(users)
     }
-    pub async fn delete_user(name: &str) -> Result<(), Box<dyn std::error::Error>> {
+    pub async fn delete_user(id: i32) -> Result<(), Box<dyn std::error::Error>> {
         let db = DATABASE.get();
         if db.is_none() {
             error!("Database is not set");
             panic!();
         }
 
-        trace!("Deleting user {}", name);
+        trace!("Deleting user");
 
-        sqlx::query("DELETE FROM \"users\" WHERE \"username\" = $1")
-            .bind(name)
+        sqlx::query("DELETE FROM \"users\" WHERE \"id\" = $1")
+            .bind(id)
             .execute(&db.unwrap().pool)
             .await?;
 

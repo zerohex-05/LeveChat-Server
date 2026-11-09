@@ -13,8 +13,8 @@ enum AccountsCommands {
     List,
     /// Deletes a user with a given username
     Delete {
-        #[arg(short = 'n', long = "name", required = true)]
-        name: String,
+        #[arg(long = "id", required = true)]
+        id: i32,
     },
 }
 
@@ -67,24 +67,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     }
                 }
             }
-            AccountsCommands::Delete { name } => {
+            AccountsCommands::Delete { id } => {
                 log::set_max_level(log::LevelFilter::Error);
                 levechat_storage::init(&args.config).await?;
 
                 let mut found = false;
+                let mut name: Option<String> = None;
                 for user in levechat_storage::database::Database::get_users().await? {
-                    if user.username == name {
+                    if user.id == id {
                         found = true;
+                        name = Some(user.username);
                     }
                 }
 
-                if !found {
-                    println!("User \'{}\' does not exist", name);
+                if !found || name.is_none() {
+                    println!("User does not exist");
                     panic!();
                 }
 
-                levechat_storage::database::Database::delete_user(&name).await?;
-                println!("Successfully deleted \'{}\'.", name);
+                levechat_storage::database::Database::delete_user(id).await?;
+                println!("Successfully deleted user \'{}\'.", name.unwrap());
             }
         },
         Commands::Serve => {
