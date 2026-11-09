@@ -61,9 +61,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 println!(" --- Users --- ");
                 for user in levechat_storage::database::Database::get_users().await? {
                     if user.nickname.is_empty() {
-                        println!("• {}", user.username);
+                        println!("{}. {}", user.id, user.username);
                     } else {
-                        println!("• {} ({})", user.username, user.nickname);
+                        println!("{}. {} ({})", user.id, user.username, user.nickname);
                     }
                 }
             }
