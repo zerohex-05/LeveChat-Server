@@ -3,7 +3,7 @@ use crate::config;
 use levechat_core::user::User;
 
 // Libraries
-use log::{debug, error, info};
+use log::{debug, error, info, trace};
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use std::sync::OnceLock;
 
@@ -86,5 +86,21 @@ impl Database {
         }
 
         Ok(users)
+    }
+    pub async fn delete_user(name: &str) -> Result<(), Box<dyn std::error::Error>> {
+        let db = DATABASE.get();
+        if db.is_none() {
+            error!("Database is not set");
+            panic!();
+        }
+
+        trace!("Deleting user {}", name);
+
+        sqlx::query("DELETE FROM \"users\" WHERE \"username\" = $1")
+            .bind(name)
+            .execute(&db.unwrap().pool)
+            .await?;
+
+        Ok(())
     }
 }

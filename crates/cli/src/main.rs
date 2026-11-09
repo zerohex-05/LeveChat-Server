@@ -70,8 +70,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             AccountsCommands::Delete { name } => {
                 log::set_max_level(log::LevelFilter::Error);
                 levechat_storage::init(&args.config).await?;
-                println!("Are you sure you want to delete {}?", name);
-                // TODO: Add prompt to confirm deletion
+
+                let mut found = false;
+                for user in levechat_storage::database::Database::get_users().await? {
+                    if user.username == name {
+                        found = true;
+                    }
+                }
+
+                if !found {
+                    println!("User \'{}\' does not exist", name);
+                    panic!();
+                }
+
+                levechat_storage::database::Database::delete_user(&name).await?;
+                println!("Successfully deleted \'{}\'.", name);
             }
         },
         Commands::Serve => {
