@@ -16,6 +16,17 @@ enum AccountsCommands {
         #[arg(long = "id", required = true)]
         id: i32,
     },
+    /// Updates users from fields
+    Update {
+        #[arg(long = "id", required = true)]
+        id: i32,
+
+        #[arg(long = "username")]
+        username: Option<String>,
+
+        #[arg(long = "nickname")]
+        nickname: Option<String>,
+    },
 }
 
 #[derive(Subcommand, Debug)]
@@ -87,6 +98,44 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
                 levechat_storage::database::Database::delete_user(id).await?;
                 println!("Successfully deleted user \'{}\'.", name.unwrap());
+            }
+            AccountsCommands::Update {
+                id,
+                username,
+                nickname,
+            } => {
+                log::set_max_level(log::LevelFilter::Error);
+                levechat_storage::init(&args.config).await?;
+
+                let mut found = false;
+                let mut user = levechat_core::user::User::default();
+                for row in levechat_storage::database::Database::get_users().await? {
+                    if row.id == id {
+                        found = true;
+                        let new_username = match username {
+                            Some(ref u) => u.clone(),
+                            None => row.username,
+                        };
+                        let new_nickname = match nickname {
+                            Some(ref n) => n.clone(),
+                            None => row.nickname,
+                        };
+
+                        user = levechat_core::user::User {
+                            id,
+                            username: new_username,
+                            nickname: new_nickname,
+                        };
+                    }
+                }
+
+                if !found {
+                    println!("User does not exist");
+                    panic!();
+                }
+
+                levechat_storage::database::Database::update_user(user.clone()).await?;
+                println!("Successfully updated user \'{}\'.", user.username);
             }
         },
         Commands::Serve => {

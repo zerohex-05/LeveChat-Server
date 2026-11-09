@@ -87,6 +87,24 @@ impl Database {
 
         Ok(users)
     }
+    pub async fn update_user(user: User) -> Result<(), Box<dyn std::error::Error>> {
+        let db = DATABASE.get();
+        if db.is_none() {
+            error!("Database is not set");
+            panic!();
+        }
+
+        trace!("Updating user");
+
+        sqlx::query("UPDATE \"users\" SET \"username\" = $1, \"nickname\" = $2 WHERE \"id\" = $3")
+            .bind(user.username)
+            .bind(user.nickname)
+            .bind(user.id)
+            .execute(&db.unwrap().pool)
+            .await?;
+
+        Ok(())
+    }
     pub async fn delete_user(id: i32) -> Result<(), Box<dyn std::error::Error>> {
         let db = DATABASE.get();
         if db.is_none() {
