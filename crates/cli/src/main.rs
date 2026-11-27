@@ -42,7 +42,7 @@ enum Commands {
 }
 
 // Structures
-/// LeveChat 0.1.0, LeveChat CLI
+/// LeveChat, LeveChat CLI
 #[derive(Parser, Debug)]
 #[command(version)]
 pub struct Args {
