@@ -1,3 +1,6 @@
+// Modules
+use levechat_storage::config::config_get;
+
 // Libraries
 use axum::Json;
 use serde::{Deserialize, Serialize};
@@ -8,7 +11,7 @@ use serde::{Deserialize, Serialize};
 pub struct Features {
     pub messaging: bool,
     pub calling: bool,
-    pub e2e: bool,
+    pub encryption: bool,
     pub log_passwd: bool,
     pub log_ldap: bool,
     pub log_oidc: bool,
@@ -19,15 +22,14 @@ impl Features {
     // Constructors
     /// Creates a new featureset holder
     pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
-        // TODO: Load actual features by using **Config**
-
+        let config = config_get();
         Ok(Self {
-            messaging: true,
-            calling: true,
-            e2e: false,
-            log_passwd: true,
-            log_ldap: false,
-            log_oidc: false,
+            messaging: config.messaging.enabled,
+            calling: config.calling.enabled,
+            encryption: config.encryption.enabled,
+            log_passwd: config.login.password.enabled,
+            log_ldap: config.login.ldap.enabled,
+            log_oidc: config.login.oidc.enabled,
         })
     }
 

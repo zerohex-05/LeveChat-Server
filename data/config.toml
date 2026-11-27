@@ -8,3 +8,21 @@ host = "localhost"
 name = "levechat"
 username = "levechat"
 password = "levechat-dev"
+
+[messaging]
+enabled = true
+
+[calling]
+enabled = false
+
+[encryption]
+enabled = false
+
+[login.password]
+enabled = true
+
+[login.ldap]
+enabled = false
+
+[login.oidc]
+enabled = false

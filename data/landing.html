@@ -80,7 +80,7 @@
       <li> <h3 style="text-align: center;">Available Features</h3> </li>
       <li> <label><input id="feat_messaging" type="checkbox" onclick="return false;">Messaging</label> </li>
       <li> <label><input id="feat_calling" type="checkbox" onclick="return false;">Voice/Video Calling</label> </li>
-      <li> <label><input id="feat_e2e" type="checkbox" onclick="return false;">E2E Encryption</label> </li>
+      <li> <label><input id="feat_encryption" type="checkbox" onclick="return false;">E2E Encryption</label> </li>
       <li> <label><input id="feat_log_passwd" type="checkbox" onclick="return false;">Login with Password</label> </li>
       <li> <label><input id="feat_log_ldap" type="checkbox" onclick="return false;">Login with LDAP</label> </li>
       <li> <label><input id="feat_log_oidc" type="checkbox" onclick="return false;">Login with OIDC</label> </li>
@@ -142,7 +142,7 @@
         } else {
           document.getElementById("feat_messaging").checked = data["messaging"];
           document.getElementById("feat_calling").checked = data["calling"];
-          document.getElementById("feat_e2e").checked = data["e2e"];
+          document.getElementById("feat_encryption").checked = data["encryption"];
           document.getElementById("feat_log_passwd").checked = data["log_passwd"];
           document.getElementById("feat_log_ldap").checked = data["log_ldap"];
           document.getElementById("feat_log_oidc").checked = data["log_oidc"];
