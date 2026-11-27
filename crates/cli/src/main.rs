@@ -141,7 +141,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Serve => {
             levechat_storage::init(&args.config).await?;
             let server = Server::new().await?;
-            server.serve().await;
+            server.serve().await?;
         }
     }
 
