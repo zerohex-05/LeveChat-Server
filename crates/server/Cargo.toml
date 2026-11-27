@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 log.workspace = true
+tokio.workspace = true
 
 # LeveChat
 levechat_storage = { path = "../storage" }
