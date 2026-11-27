@@ -1,18 +1,12 @@
 // Modules
 use levechat_storage::config::config_get;
 mod features;
+mod status;
 
 // Libraries
 use axum::{Router, response::Html, routing::get};
 use log::info;
 use tower_http::services::ServeFile;
-
-// Enums
-pub enum Health {
-    Running,
-    Degraded,
-    Down,
-}
 
 // Functions
 async fn get_landing() -> Html<&'static str> {
@@ -22,7 +16,7 @@ async fn get_landing() -> Html<&'static str> {
 // Structures
 pub struct Server {
     features: features::Features,
-    health: Health,
+    status: status::Status,
 }
 
 // Implementations
@@ -32,19 +26,12 @@ impl Server {
     pub async fn new() -> Result<Server, Box<dyn std::error::Error>> {
         Ok(Self {
             features: features::Features::new()?,
-            health: Health::Running,
+            status: status::Status::new()?,
         })
     }
 
     // Functions
-    fn get_health(self) -> &'static str {
-        match self.health {
-            Health::Running => "running",
-            Health::Degraded => "degraded",
-            Health::Down => "down",
-        }
-    }
-
+    /// Starts the Webserver
     pub async fn serve(self) -> Result<(), Box<dyn std::error::Error>> {
         let bind_addr = {
             let config = config_get();
@@ -55,7 +42,7 @@ impl Server {
         let app = Router::new()
             .route("/", get(get_landing))
             .route("/lc/feat", get(self.features.serve()))
-            .route("/lc/health", get(self.get_health()))
+            .route("/lc/status", get(self.status.serve()))
             .route_service("/content/logo.svg", ServeFile::new("art/levechat.svg"));
 
         let listener = tokio::net::TcpListener::bind(bind_addr).await?;

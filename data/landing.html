@@ -70,7 +70,7 @@
   </head>
   <body>
     <img src="/content/logo.svg" width="200" height="200" style="margin-bottom: 10px;" />
-    <h1>LeveChat</h1>
+    <h1>LeveChat v<span id="version">NULL</span></h1>
     <p>
       Your <strong>LeveChat</strong> instance is <span id="health">NULL</span>.
       The instance URL is: <a style="color: #ed733d; font-weight: bold;" id="instance-url">NULL</a>.
@@ -112,22 +112,26 @@
       instance_url.href = instance_link;
 
       // Health check
-      getURLData(instance_link+"/lc/health", 'text', function(err, data) {
+      getURLData(instance_link+"/lc/status", 'json', function(err, data) {
         if (err != null) {
           alert("Something went wrong: ", err);
         } else {
           var statusText = document.getElementById("health");
-          statusText.innerText = data;
-          if (data == "running") {
-            statusText.style = "color: #51e89f;";
-          } else if (data == "degraded") {
-            statusText.style = "color: #e8cf51;";
-          } else if (data == "down") {
-            statusText.style = "color: #ff3333;";
-          } else {
-            statusText.style = "color: #7a33ff;";
-            statusText.innerText = "Unknown?";
+          statusText.innerText = data["health"];
+          switch (data["health"]) {
+            case "Running":
+              statusText.style = "color: #51e89f;";
+              break;
+            case "Degraded":
+              statusText.style = "color: #e8cf51;";
+              break;
+            case "Down":
+              statusText.style = "color: #ff3333;";
+              break;
           }
+
+          var versionText = document.getElementById("version");
+          versionText.innerText = data["version"];
         }
       });
 
