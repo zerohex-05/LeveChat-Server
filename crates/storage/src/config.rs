@@ -5,6 +5,12 @@ use std::{fs::File, io::Read, sync::OnceLock};
 
 // Structures
 #[derive(Deserialize, Serialize, Debug, Default)]
+pub struct Server {
+    pub address: String,
+    pub port: i32,
+}
+
+#[derive(Deserialize, Serialize, Debug, Default)]
 pub struct Database {
     pub host: String,
     pub name: String,
@@ -13,6 +19,7 @@ pub struct Database {
 }
 #[derive(Deserialize, Serialize, Debug, Default)]
 pub struct Config {
+    pub server: Server,
     pub database: Database,
 }
 

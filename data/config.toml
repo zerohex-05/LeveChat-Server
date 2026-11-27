@@ -1,3 +1,8 @@
+[server]
+address = "0.0.0.0"
+# Prod = 944, Dev = 9944
+port = 9944
+
 [database]
 host = "localhost"
 name = "levechat"
