@@ -9,6 +9,8 @@ services:
       - "POSTGRES_PASSWORD=levechat-dev"
     ports:
       - "5432:5432"
+    volumes:
+      - "pgdata:/var/lib/postgresql"
 
   adminer:
     image: adminer:latest
@@ -26,3 +28,6 @@ services:
   #    - "3000:3000"
   #  volumes:
   #    - "./:/src"
+
+volumes:
+  pgdata:
