@@ -62,7 +62,7 @@ impl Database {
             panic!();
         }
 
-        sqlx::query(include_str!("../../../sql/schema.sql"))
+        sqlx::raw_sql(include_str!("../../../sql/schema.sql"))
             .execute(&db.unwrap().pool)
             .await?;
 
