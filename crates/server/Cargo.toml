@@ -14,3 +14,4 @@ axum.workspace = true
 # LeveChat
 levechat_storage = { path = "../storage" }
 levechat_password = { path = "../password" }
+levechat_core = { path = "../core" }

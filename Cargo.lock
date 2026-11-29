@@ -904,6 +904,7 @@ name = "levechat_server"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "levechat_core",
  "levechat_password",
  "levechat_storage",
  "log",

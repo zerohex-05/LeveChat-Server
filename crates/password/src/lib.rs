@@ -4,7 +4,7 @@ use levechat_storage::config::config_get;
 
 // Libraries
 use axum::Json;
-use log::info;
+use log::{debug, info};
 use serde::{Deserialize, Serialize};
 
 // Structures
@@ -32,6 +32,7 @@ impl Password {
         Json(body): Json<PasswordRequest>,
     ) -> Result<Json<PasswordResponse>, Box<dyn std::error::Error>> {
         info!("New login attempt");
+        debug!(" - ({}) {} ", body.code, body.username);
 
         Ok(Json(PasswordResponse {
             code: 1,

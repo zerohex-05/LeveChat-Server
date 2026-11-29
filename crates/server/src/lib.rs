@@ -1,4 +1,5 @@
 // Modules
+use levechat_core::password::PasswordRequest;
 use levechat_password::Password;
 use levechat_storage::config::config_get;
 mod features;
@@ -6,7 +7,8 @@ mod status;
 
 // Libraries
 use axum::{
-    Router,
+    Json, Router,
+    http::StatusCode,
     response::Html,
     routing::{get, post},
 };
@@ -58,10 +60,11 @@ impl Server {
         if self.password.is_some() {
             app = app.route(
                 "/lc/login/password",
-                post(|body| async {
-                    if let Err(e) = self.password.expect("PASSWORD IS NONE").serve(body) {
-                        error!("Failed to handle Password request: {e}");
-                    }
+                post(move |body: Json<PasswordRequest>| async move {
+                    self.password.unwrap().serve(body).map_err(|e| {
+                        error!("Password service failed: {e}");
+                        StatusCode::INTERNAL_SERVER_ERROR
+                    })
                 }),
             );
         }
