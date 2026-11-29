@@ -1,11 +1,16 @@
 // Modules
+use levechat_password::Password;
 use levechat_storage::config::config_get;
 mod features;
 mod status;
 
 // Libraries
-use axum::{Router, response::Html, routing::get};
-use log::info;
+use axum::{
+    Router,
+    response::Html,
+    routing::{get, post},
+};
+use log::{error, info};
 use tower_http::services::ServeFile;
 
 // Functions
@@ -17,6 +22,8 @@ async fn get_landing() -> Html<&'static str> {
 pub struct Server {
     features: features::Features,
     status: status::Status,
+
+    password: Option<Password>,
 }
 
 // Implementations
@@ -27,6 +34,8 @@ impl Server {
         Ok(Self {
             features: features::Features::new()?,
             status: status::Status::new()?,
+
+            password: Password::new()?,
         })
     }
 
@@ -39,11 +48,23 @@ impl Server {
         };
         info!("Starting server on http://{}", bind_addr);
 
-        let app = Router::new()
+        let mut app = Router::new()
             .route("/", get(get_landing))
             .route("/lc/feat", get(self.features.serve()))
             .route("/lc/status", get(self.status.serve()))
             .route_service("/content/logo.svg", ServeFile::new("art/levechat.svg"));
+
+        // Optionals
+        if self.password.is_some() {
+            app = app.route(
+                "/lc/login/password",
+                post(|body| async {
+                    if let Err(e) = self.password.expect("PASSWORD IS NONE").serve(body) {
+                        error!("Failed to handle Password request: {e}");
+                    }
+                }),
+            );
+        }
 
         let listener = tokio::net::TcpListener::bind(bind_addr).await?;
         axum::serve(listener, app).await?;
