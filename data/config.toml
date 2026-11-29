@@ -19,7 +19,7 @@ enabled = false
 enabled = false
 
 [login.password]
-enabled = false
+enabled = true
 
 [login.ldap]
 enabled = false
