@@ -8,8 +8,9 @@ license.workspace = true
 log.workspace = true
 tokio.workspace = true
 tower-http = { version = "0.7.1", features = ["fs"] }
-serde = "1.0.229"
-axum = "0.8.9"
+serde.workspace = true
+axum.workspace = true
 
 # LeveChat
 levechat_storage = { path = "../storage" }
+levechat_password = { path = "../password" }
