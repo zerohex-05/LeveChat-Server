@@ -1,0 +1,15 @@
+[package]
+name = "levechat_password"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+log.workspace = true
+tokio.workspace = true
+serde.workspace = true
+axum.workspace = true
+
+# LeveChat
+levechat_storage = { path = "../storage" }
+levechat_core = { path = "../core" }
