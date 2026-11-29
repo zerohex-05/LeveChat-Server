@@ -5,9 +5,9 @@ use serde::{Deserialize, Serialize};
 /// Client asking to authenticate or register
 #[derive(Deserialize, Serialize, Clone, Debug, Default)]
 pub struct PasswordRequest {
-    // Codes:
-    // 1 -> Authenticate
-    // 2 -> Register
+    /// Codes:
+    /// 1 -> Authenticate
+    /// 2 -> Register
     pub code: u16,
 
     pub username: String,

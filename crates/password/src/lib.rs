@@ -4,7 +4,7 @@ use levechat_storage::config::config_get;
 
 // Libraries
 use axum::Json;
-use log::{debug, info};
+use log::{debug, error, info};
 use serde::{Deserialize, Serialize};
 
 // Structures
@@ -26,17 +26,43 @@ impl Password {
     }
 
     // Functions
-    /// Authenticates Login
+    /// Handles a Login request
+    /// * `body` -> Passed through body of incoming request
+    fn login(self, body: PasswordRequest) -> Result<PasswordResponse, Box<dyn std::error::Error>> {
+        return Ok(PasswordResponse {
+            code: 2,
+            session: None,
+        });
+    }
+
+    /// Handles a registration request
+    /// * `body` -> Passed through body of incoming request
+    fn register(
+        self,
+        body: PasswordRequest,
+    ) -> Result<PasswordResponse, Box<dyn std::error::Error>> {
+        return Ok(PasswordResponse {
+            code: 2,
+            session: None,
+        });
+    }
+
+    /// Handles any password related input
+    /// * `body` -> The JSON body of the incoming request
     pub fn serve(
         self,
         Json(body): Json<PasswordRequest>,
     ) -> Result<Json<PasswordResponse>, Box<dyn std::error::Error>> {
-        info!("New login attempt");
-        debug!(" - ({}) {} ", body.code, body.username);
-
-        Ok(Json(PasswordResponse {
-            code: 1,
-            session: Some("NULL".to_string()),
-        }))
+        return match body.code {
+            1 => Ok(Json(self.login(body)?)),
+            2 => Ok(Json(self.register(body)?)),
+            _ => {
+                error!("");
+                return Ok(Json(PasswordResponse {
+                    code: 0,
+                    session: None,
+                }));
+            }
+        };
     }
 }
