@@ -25,5 +25,5 @@ pub struct PasswordResponse {
     // 3 -> Password Expired
     pub code: u16,
 
-    pub session: String,
+    pub session: Option<String>,
 }
