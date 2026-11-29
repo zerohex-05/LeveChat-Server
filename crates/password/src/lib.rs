@@ -35,7 +35,7 @@ impl Password {
 
         Ok(Json(PasswordResponse {
             code: 1,
-            session: "NULL".to_string(),
+            session: Some("NULL".to_string()),
         }))
     }
 }
