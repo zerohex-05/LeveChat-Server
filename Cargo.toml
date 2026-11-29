@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/cli", "crates/storage", "crates/server"]
+members = ["crates/core", "crates/cli", "crates/storage", "crates/server", "crates/password"]
 default-members = ["crates/cli"]
 
 [workspace.package]
@@ -12,4 +12,6 @@ license = "AGPL-3.0"
 sqlx = { version = "0.9.0", features = ["runtime-tokio", "postgres"] }
 tokio = { version = "1.54.1", features = ["full"] }
 env_logger = "0.11.11"
+serde = "1.0.229"
+axum = "0.8.9"
 log = "0.4.35"

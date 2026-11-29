@@ -883,7 +883,20 @@ dependencies = [
 name = "levechat_core"
 version = "0.1.0"
 dependencies = [
+ "serde",
  "sqlx",
+]
+
+[[package]]
+name = "levechat_password"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "levechat_core",
+ "levechat_storage",
+ "log",
+ "serde",
+ "tokio",
 ]
 
 [[package]]
@@ -891,6 +904,7 @@ name = "levechat_server"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "levechat_password",
  "levechat_storage",
  "log",
  "serde",
