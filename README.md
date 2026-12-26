@@ -9,12 +9,6 @@
 > If you are visiting this repo from **GitHub**, please keep in mind the **real repository** is **not** located here.
 > [Click Here](https://git.zerohex.org/LeveChat) to visit LeveChat Team's org on my Forgejo
 
-> [!TIP]
-> LeveChat is Licensed with the [AGPL-3.0 license](./LICENSE). **LeveChat Team** promises this software will forever remain Free and Open-Source.
-
-> [!NOTE]
-> If you want to follow the progress on LeveChat, you can go to our [Kaneo Board](https://task.zerohex.org/public-project/vfp8pmprukq8ye7hai6p8ad0) where you can see our roadmap
-
 **LeveChat** is a _Free and Open-Source (FOSS)_ Instant Messaging platform that anyone can easily setup within minutes. LeveChat is designed to be _Fast, Secure, and Easy to Maintain_.
 LeveChat implements Decentralized Messaging for you to text others on different servers.
 
@@ -30,6 +24,14 @@ I designed this to be as stable as possible while being cohearant enough to unde
 features they want to use at any time! Everything is managed via the CLI utility and the Config File! Just run `levechat -h` to get a list of commands you can run!
 
 If you want an instant messaging server, **LeveChat** might be a good pick. If you're curious on how progress is going, reference the above section with the link to my Kaneo board
+
+## Project Board
+
+If you want to follow the progress on LeveChat, you can go to our [Kaneo Board](https://task.zerohex.org/public-project/vfp8pmprukq8ye7hai6p8ad0) where you can see our roadmap
+
+## AI Policy
+
+AI is currently Not Allowed, except for one use case being debugging. For more information, read up on the [AI Policy](./AI_POLICY.md).
 
 ## Project Structure
 
