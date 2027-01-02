@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS "users" (
 );
 
 CREATE TABLE IF NOT EXISTS "credentials" (
-  "uid" integer NOT NULL,
-  "hash" text NOT NULL,
-  "changed" timestamp NOT NULL
+    "uid" integer NOT NULL,
+    "hash" text NOT NULL,
+    "changed" timestamp NOT NULL
 );
